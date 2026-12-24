@@ -1,0 +1,518 @@
+/* Spotify // system24. Every rule is gated for an immediate, clean off switch.
+   Avoid :has() here: it makes Spotify restyle the whole page on every hover.
+   theme.js marks the few parents that need styling instead. */
+html[data-s24] {
+  --s24-accent: #1ed760;
+  --s24-bg: #111111;
+  --s24-raised: #202020;
+  --s24-border: #505050;
+  --s24-text: #dddddd;
+  --s24-muted: #a6a6a6;
+  --s24-font: "DM Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --s24-font-size: 13px;
+  --s24-spacing: 16px;
+  color-scheme: dark;
+  background: var(--s24-bg) !important;
+}
+html[data-s24][data-s24-accent="cyan"] { --s24-accent: #56dce8; }
+html[data-s24][data-s24-accent="red"] { --s24-accent: #f7768e; }
+html[data-s24][data-s24-accent="purple"] { --s24-accent: #b388ff; }
+html[data-s24][data-s24-accent="amber"] { --s24-accent: #ffab40; }
+html[data-s24] body, html[data-s24] #main, html[data-s24] [data-testid="root"] {
+  background: var(--s24-bg) !important;
+  color: var(--s24-text) !important;
+}
+/* Encore variables cascade through Spotify's separate light/dark component sets. */
+html[data-s24] body, html[data-s24] body * {
+  --background-base: #111111;
+  --background-highlight: #262626;
+  --background-press: #303030;
+  --background-elevated-base: #191919;
+  --background-elevated-highlight: #292929;
+  --background-elevated-press: #333333;
+  --background-tinted-base: #202020;
+  --background-tinted-highlight: #303030;
+  --background-tinted-press: #383838;
+  --text-base: #dddddd;
+  --text-subdued: #a6a6a6;
+  --text-bright-accent: var(--s24-accent);
+  --essential-bright-accent: var(--s24-accent);
+  --essential-subdued: #606060;
+  --decorative-subdued: #424242;
+  --encore-body-font-stack: var(--s24-font);
+  --encore-title-font-stack: var(--s24-font);
+}
+html[data-s24] :is(button, input, select, textarea, [data-encore-id="text"], [class*="encore-text"], h1, h2, h3, h4, a, p, pre) {
+  font-family: var(--s24-font) !important;
+}
+html[data-s24] :is([class*="encore-text-body"], [class*="encore-text-marginal"], input, button) { font-size: var(--s24-font-size) !important; }
+html[data-s24] :is(h2, h3, [data-testid="rich-title-row-shelf-header"] [data-encore-id="listRowTitle"]) {
+  font-size: var(--s24-font-size) !important;
+  font-weight: 600 !important;
+  line-height: 1.6 !important;
+}
+/* Keep native grid areas and virtualized library geometry intact. */
+html[data-s24] [data-s24-layout] {
+  padding: var(--s24-spacing) !important;
+  gap: var(--s24-spacing) !important;
+  background: var(--s24-bg) !important;
+}
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-testid="now-playing-bar"], .Root__right-sidebar, .Root__main-view, .Root__nav-bar, .Root__now-playing-bar) {
+  border-radius: 0 !important;
+  background-color: var(--s24-bg) !important;
+  outline: 1px solid var(--s24-border);
+  outline-offset: -1px;
+}
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view) { position: relative; }
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view)::before,
+html[data-s24] [data-s24-frame]::before {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  padding: 0 4px;
+  background: var(--s24-bg);
+  color: #858585;
+  font: 11px/12px var(--s24-font);
+  z-index: 10;
+  pointer-events: none;
+}
+html[data-s24] #global-nav-bar::before { content: "Nav"; }
+html[data-s24] #Desktop_LeftSidebar_Id::before { content: "Library"; }
+html[data-s24] #main-view::before { content: "Main"; color: var(--s24-accent); }
+html[data-s24] [data-s24-frame]::before { content: attr(data-s24-frame); }
+html[data-s24] [data-s24-frame="Sidebar"] { position: relative; outline: 1px solid var(--s24-border); outline-offset: -1px; border-radius: 0 !important; background-color: var(--s24-bg) !important; }
+html[data-s24] #main-view { outline-color: var(--s24-accent); }
+html[data-s24] #global-nav-bar { padding-inline: 16px !important; min-height: 56px; }
+html[data-s24] :is(.YourLibraryX, #Desktop_LeftSidebar_Id > nav) { background-color: var(--s24-bg) !important; border-radius: 0 !important; }
+/* Spotify mounts the banner in .before-scroll-node, behind the scroll viewport.
+   The viewport and entity page must remain transparent to reveal that image. */
+html[data-s24] #main-view .main-view-container,
+html[data-s24] #main-view .main-view-container__scroll-node,
+html[data-s24] #main-view :is([data-testid="playlist-page"], [data-testid="album-page"], [data-testid="artist-page"]) {
+  background-color: transparent !important;
+}
+/* Entity header backgrounds can contain the actual album/playlist artwork.
+   Paint only navigation/home decoration, never those media layers. */
+html[data-s24] :is(.main-home-homeHeader, .main-home-homeHeaderBackground, .main-topBar-background, .main-actionBarBackground-background) {
+  background: var(--s24-bg) !important;
+}
+html[data-s24] #main-view[data-s24-home] .h1AjDPMDbQn9UTUl6owY { background-color: var(--s24-bg) !important; }
+/* Decorative gradients are targeted above; inline card state colors remain intact. */
+html[data-s24] [data-testid="home-page"] {
+  background-color: var(--s24-bg) !important;
+}
+html[data-s24] :is(button, input, [data-encore-id="buttonPrimary"] > span, [data-encore-id="buttonSecondary"], [role="menu"], [role="dialog"], [data-testid="card-image"]) { border-radius: 0 !important; }
+/* Portraits use the same square edges as the rest of the interface. */
+html[data-s24] [data-testid="card-image"][class*="tkaa"] { border-radius: 0 !important; }
+html[data-s24] :is([data-testid="tracklist-row"], [data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], [data-testid="grid-container"] > div) { border-radius: 0 !important; }
+html[data-s24] :is(button, a, [role="button"], [role="tab"]):focus-visible {
+  outline: 1px solid var(--s24-accent) !important;
+  outline-offset: 2px !important;
+}
+html[data-s24] a:hover { color: var(--s24-accent) !important; }
+html[data-s24] :is([aria-selected="true"], [aria-current="page"]) { --text-base: var(--s24-accent); }
+html[data-s24] [data-testid="tracklist-row"][aria-selected="true"] { background: color-mix(in srgb, var(--s24-accent) 10%, #111) !important; box-shadow: inset 2px 0 var(--s24-accent); }
+html[data-s24] :is(button[data-testid="control-button-playpause"], button[data-testid="play-button"], [data-testid="play-button"] button) {
+  --background-base: var(--s24-accent);
+  --background-highlight: var(--s24-accent);
+  --background-press: var(--s24-accent);
+  --text-base: #111;
+  color: #111 !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+}
+html[data-s24] :is(button[data-testid="control-button-playpause"], button[data-testid="play-button"], [data-testid="play-button"] button) > span {
+  background-color: var(--s24-accent) !important;
+  color: #111 !important;
+  border-radius: 0 !important;
+}
+html[data-s24] :is(button[data-testid="control-button-playpause"], button[data-testid="play-button"], [data-testid="play-button"] button) svg { color: #111 !important; fill: currentColor; }
+html[data-s24] [data-testid="now-playing-bar"] { padding: 12px 10px 6px !important; position: relative; }
+/* Native transforms determine the fill length. Clipping/anchor wrappers stay clear. */
+html[data-s24] [data-testid="progress-bar"] {
+  --fg-color: var(--s24-accent);
+  --is-active-fg-color: var(--s24-accent);
+  --mg-color: #929292;
+  --bg-color: #565656;
+}
+html[data-s24] [data-testid="progress-bar-background"] { background-color: #565656 !important; }
+html[data-s24] [data-testid="progress-bar-handle"] { background: var(--s24-accent) !important; }
+html[data-s24] [data-s24-playing],
+html[data-s24] [data-s24-playing]:hover {
+  background: color-mix(in srgb, var(--s24-accent) 17%, #0b1510) !important;
+  box-shadow: inset 0 0 0 1px var(--s24-accent) !important;
+}
+html[data-s24] [data-s24-playing] :is(a, [data-encore-id="listRowTitle"]) { color: var(--s24-accent) !important; }
+html[data-s24] :is([role="menu"], [data-testid="context-menu"]) { background: #191919 !important; border: 1px solid var(--s24-border); box-shadow: 0 8px 24px #0008 !important; }
+html[data-s24] [data-testid="signup-bar"] { background: #202020 !important; }
+/* Hide decorations left by older builds, including their reserved space. */
+html[data-s24] [data-s24-banner-art] { display: none !important; margin: 0 !important; padding: 0 !important; }
+/* Frame the individual shelves, not the full Home page. Native carousel widths,
+   scroll containers and library virtualization remain under Spotify's control. */
+html[data-s24] :is(#main-view, #Desktop_LeftSidebar_Id, [data-s24-frame="Sidebar"]) { min-width: 0; min-height: 0; }
+html[data-s24] #main-view .contentSpacing {
+  padding-inline: clamp(16px, 2vw, 32px) !important;
+}
+html[data-s24] #main-view [data-s24-music-shelf] {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin-block: 24px 12px !important;
+  padding: 0 12px 12px !important;
+  border: 1px solid var(--s24-border) !important;
+  border-radius: 0 !important;
+  overflow: visible;
+  gap: 8px !important;
+  outline: none !important;
+}
+/* The native heading alone is positioned across the top border.
+   Works with both legacy personalized shelves and current rich-title headers. */
+html[data-s24] #main-view [data-s24-music-shelf] {
+  padding: 24px 12px 12px !important;
+  margin-block: 24px 16px !important;
+}
+html[data-s24] #main-view [data-s24-shelf-header] {
+  position: static !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap;
+  gap: 4px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+html[data-s24] #main-view [data-s24-shelf-header] div:not([class*="visually-hidden"]) {
+  display: contents !important;
+}
+html[data-s24] #main-view [data-s24-legend] {
+  position: absolute !important;
+  inset-block-start: 0 !important;
+  inset-inline-start: 12px !important;
+  transform: translateY(-50%) !important;
+  z-index: 2;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 75%;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  background: var(--s24-bg) !important;
+  font-size: var(--s24-font-size) !important;
+  line-height: 24px !important;
+}
+html[data-s24] #main-view [data-s24-shelf-action] {
+  position: absolute !important;
+  inset: auto !important;
+  inset-block-start: 0 !important;
+  inset-inline-end: 12px !important;
+  transform: translateY(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: max-content !important;
+  height: 24px !important;
+  min-height: 0 !important;
+  max-height: 24px !important;
+  max-width: 35%;
+  z-index: 2;
+  flex-shrink: 0;
+  margin: 0 !important;
+  background: var(--s24-bg) !important;
+  padding-inline: 6px;
+  line-height: 24px;
+}
+html[data-s24] #main-view [data-s24-shelf-action] > span {
+  position: static !important;
+  inset: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  white-space: nowrap;
+}
+html[data-s24] #main-view [data-s24-music-shelf] > :not([data-s24-shelf-header]) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+html[data-s24] #main-view [data-s24-music-shelf] [data-s24-music-scroller] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+html[data-s24] * { scrollbar-color: #555 transparent; scrollbar-width: thin; }
+@media (max-width: 800px) {
+  html[data-s24] [data-s24-layout] { padding: 8px !important; gap: 8px !important; }
+}
+
+/* Square all native surfaces and decorative layers, including popup portals. */
+html[data-s24] :is(#main, body) *,
+html[data-s24] :is(#main, body) *::before,
+html[data-s24] :is(#main, body) *::after {
+  border-radius: 0 !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+html[data-s24] input[type="range"]::-webkit-slider-thumb,
+html[data-s24] input[type="range"]::-webkit-slider-runnable-track { border-radius: 0 !important; }
+
+/* Contain Spotify's negative-gutter wrappers, including the scrollbar host. */
+html[data-s24] #main-view [data-s24-carousel-box] {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+html[data-s24] #main-view [data-s24-music-shelf] {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+html[data-s24] #main-view [data-s24-shelf-header] > :not([data-s24-legend]):not([data-s24-shelf-action]) {
+  color: var(--s24-muted);
+}
+
+/* Hover feedback belongs to the lettering, without boxes around text. */
+html[data-s24] :is(a, button, span, p, label, input, textarea, select, h1, h2, h3, h4, h5, h6, small, strong, em, b, time, [data-encore-id="text"], [class*="encore-text"], [data-s24-legend]):hover {
+  color: var(--s24-accent) !important;
+  text-shadow: 0 0 4px color-mix(in srgb, var(--s24-accent) 65%, transparent), 0 0 10px color-mix(in srgb, var(--s24-accent) 35%, transparent) !important;
+  text-decoration: none !important;
+}
+html[data-s24][data-s24-glow] :is(a, button, span, p, label, input, textarea, select, h1, h2, h3, h4, h5, h6, small, strong, em, b, time, [data-encore-id="text"], [class*="encore-text"], [data-s24-legend]):hover {
+  text-shadow: 0 0 4px var(--s24-accent), 0 0 12px var(--s24-accent), 0 0 20px color-mix(in srgb, var(--s24-accent) 45%, transparent) !important;
+}
+
+/* Native card hit areas and their focus pseudo-elements can stretch below the
+   text. Keep those surfaces borderless so they cannot leave vertical tails. */
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card),
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card)::before,
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card)::after,
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card) [role="button"],
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card) [role="button"]::before,
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card) [role="button"]::after {
+  outline: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Keyboard users get the same text feedback without a stretched card outline. */
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], .Card):focus-within :is(a, [data-encore-id="text"], [data-encore-id="listRowTitle"]) {
+  text-shadow: 0 0 6px var(--s24-accent) !important;
+}
+
+/* Constrain the scrollbar host itself, even before the decorator has run.
+   Spotify's native carousel wrapper otherwise has -40px side gutters. */
+html[data-s24] #main-view [data-s24-music-shelf] > :not([data-s24-shelf-header]):not([data-s24-shelf-top]),
+html[data-s24] #main-view [data-s24-music-shelf] [data-s24-scroller-box] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-inline: 0 !important;
+  overflow: hidden !important;
+}
+html[data-s24] #main-view [data-s24-music-shelf] [data-s24-music-scroller] {
+  --margin: 0px !important;
+  position: relative;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-padding-inline: 0 !important;
+  padding-bottom: 8px !important;
+  overscroll-behavior-x: contain;
+}
+html[data-s24] #main-view [data-s24-music-shelf] ::-webkit-scrollbar-track {
+  margin-inline: 4px;
+}
+
+/* Home preview feeds are grids, not horizontal shelves. Preserve their native
+   media and controls while separating each card from its neighbors. */
+html[data-s24] #main-view [data-s24-preview-grid] {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)) !important;
+  gap: 24px !important;
+  align-items: start !important;
+  min-width: 0 !important;
+  padding: 12px !important;
+}
+html[data-s24] #main-view [data-s24-preview-card] {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--s24-border) !important;
+  background-color: var(--s24-bg) !important;
+  overflow: hidden;
+}
+html[data-s24] #main-view [data-s24-preview-card] :is(video, canvas) {
+  max-width: 100% !important;
+}
+
+/* Restore hover feedback on surfaces only. Text nodes keep their glow. The
+   inset shadow follows the real card rather than its stretched click overlay. */
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame]):hover {
+  outline-color: var(--s24-accent) !important;
+}
+html[data-s24] #main-view [data-s24-music-shelf]:hover {
+  border-color: var(--s24-accent) !important;
+}
+html[data-s24] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card, [data-s24-preview-card], [data-testid="tracklist-row"]):hover,
+html[data-s24] #Desktop_LeftSidebar_Id [role="row"]:hover,
+html[data-s24] :is(button, input, select, textarea, [role="tab"], [role="menuitem"], [role="option"]):hover {
+  box-shadow: inset 0 0 0 1px var(--s24-accent) !important;
+}
+html[data-s24] :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card, [data-testid="tracklist-row"], [role="menuitem"], [role="option"]):hover {
+  background-color: color-mix(in srgb, var(--s24-accent) 7%, #191919) !important;
+}
+
+html[data-s24] #main-view [data-s24-preview-card] :is(h2, h3) {
+  font-size: clamp(18px, 1.2vw, 24px) !important;
+  line-height: 1.25 !important;
+}
+
+/* Paint the main frames above native child surfaces; inset outlines can be
+   covered by scrolling content, artwork and the player's inner background. */
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame="Sidebar"], [data-testid="now-playing-bar"]) {
+  position: relative !important;
+  outline: none !important;
+}
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame="Sidebar"], [data-testid="now-playing-bar"])::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0 0;
+  box-sizing: border-box;
+  border: 1px solid var(--s24-border);
+  border-radius: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame="Sidebar"], [data-testid="now-playing-bar"])::before {
+  z-index: 31;
+}
+html[data-s24] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame="Sidebar"], [data-testid="now-playing-bar"]):hover::after {
+  border-color: var(--s24-accent);
+}
+
+/* Clip the content layer, not the frame/legend. Its first visible pixel sits
+   below the frame's top line at 6px, and inside the other three edges. */
+html[data-s24] #main-view > .main-view-container {
+  clip-path: inset(7px 1px 1px 1px);
+}
+
+/* The sticky topbar is a sibling of the clipped scrolling content. Keep its
+   paint inside the frame too, and mask the legend gutter above the top line. */
+html[data-s24] #main-view > [data-testid="topbar"] {
+  clip-path: inset(7px 1px 0 1px);
+}
+html[data-s24] #main-view::after { --s24-main-frame-line: var(--s24-border); }
+html[data-s24] #main-view:hover::after { --s24-main-frame-line: var(--s24-accent); }
+html[data-s24] #main-view::after {
+  inset: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background:
+    linear-gradient(var(--s24-bg), var(--s24-bg)) top / 100% 6px no-repeat,
+    linear-gradient(var(--s24-main-frame-line), var(--s24-main-frame-line)) left 0 top 6px / 100% 1px no-repeat,
+    linear-gradient(var(--s24-main-frame-line), var(--s24-main-frame-line)) left bottom / 1px calc(100% - 6px) no-repeat,
+    linear-gradient(var(--s24-main-frame-line), var(--s24-main-frame-line)) right bottom / 1px calc(100% - 6px) no-repeat,
+    linear-gradient(var(--s24-main-frame-line), var(--s24-main-frame-line)) bottom / 100% 1px no-repeat;
+
+}
+
+/* The native Home selection dot becomes a stray square in the sharp theme.
+   The button's accent hover/focus treatment already supplies feedback. */
+html[data-s24] [data-testid="home-button"]::before,
+html[data-s24] [data-testid="home-button"]::after {
+  content: none !important;
+}
+
+/* Use the available Home width and remove the carousel's duplicate page gutter. */
+html[data-s24] #main-view [data-testid="home-page"] .contentSpacing {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 24px !important;
+}
+html[data-s24] #main-view [data-s24-music-scroller] [role="grid"] {
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+  justify-content: start !important;
+}
+html[data-s24] #main-view [data-s24-music-scroller] {
+  --carousel-extra-inline-margin: 0px !important;
+  --margin-start: 0px !important;
+  --margin-end: 0px !important;
+}
+@media (max-width: 800px) {
+  html[data-s24] #main-view [data-testid="home-page"] .contentSpacing { padding-inline: 12px !important; }
+}
+
+/* Saved section-frame preferences; transparent borders retain the layout. */
+html[data-s24] #main-view :is([data-s24-music-shelf], [data-s24-preview-card]) {
+  border-width: var(--s24-section-border-width, 1px) !important;
+  border-color: var(--s24-section-border-color, #505050) !important;
+}
+html[data-s24][data-s24-border-hover="true"] #main-view :is([data-s24-music-shelf], [data-s24-preview-card]):hover {
+  border-color: var(--s24-accent) !important;
+}
+html[data-s24][data-s24-section-borders="false"] #main-view :is([data-s24-music-shelf], [data-s24-preview-card]) {
+  border-color: transparent !important;
+}
+html[data-s24][data-s24-border-hover="false"] #main-view [data-s24-preview-card]:hover,
+html[data-s24][data-s24-section-borders="false"] #main-view [data-s24-preview-card]:hover {
+  box-shadow: none !important;
+}
+
+/* Saved shelf width and spacing; height follows the native content. */
+html[data-s24] #main-view [data-s24-music-shelf] {
+  width: var(--s24-section-width, 100%) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  margin-block: var(--s24-section-gap, 24px) 0 !important;
+  padding: calc(var(--s24-section-padding, 12px) + 12px) var(--s24-section-padding, 12px) var(--s24-section-padding, 12px) !important;
+}
+html[data-s24] #main-view .contentSpacing[data-s24-shelf-list] { row-gap: 0 !important; }
+html[data-s24] #main-view [data-s24-preview-grid] {
+  width: var(--s24-section-width, 100%) !important;
+  box-sizing: border-box;
+  margin-inline: auto !important;
+  gap: var(--s24-section-gap, 24px) !important;
+}
+
+/* Suppress decorative hover markers on every native button, including the
+   inner icon wrapper. SVG icons, labels and real notification badges remain. */
+html[data-s24] :is(button, [role="button"], [data-encore-id="buttonPrimary"], [data-encore-id="buttonSecondary"], [data-encore-id="buttonTertiary"])::before,
+html[data-s24] :is(button, [role="button"], [data-encore-id="buttonPrimary"], [data-encore-id="buttonSecondary"], [data-encore-id="buttonTertiary"])::after,
+html[data-s24] :is(button, [role="button"]) [class*="button__icon-wrapper"]::before,
+html[data-s24] :is(button, [role="button"]) [class*="button__icon-wrapper"]::after {
+  content: none !important;
+  display: none !important;
+}
+/* Tooltip arrows must not leave an isolated dot above the hovered control. */
+html[data-s24] :is([role="tooltip"], [data-encore-id="tooltip"])::before,
+html[data-s24] :is([role="tooltip"], [data-encore-id="tooltip"])::after,
+html[data-s24] [data-popper-arrow],
+html[data-s24] .tippy-arrow {
+  display: none !important;
+}
+
+/* Main never scrolls sideways, but a shelf arriving mid-load is briefly wider than
+   it, which can leave Spotify's horizontal scrollbar stuck on screen. */
+html[data-s24] #main-view .main-view-container__scroll-node > .os-scrollbar-horizontal { display: none !important; }

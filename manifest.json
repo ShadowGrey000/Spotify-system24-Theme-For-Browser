@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Spotify // system24",
+  "version": "1.3.1",
+  "description": "A terminal-inspired Spotify web theme with labeled frames, monospace text, and green accents.",
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["https://open.spotify.com/*"],
+    "css": ["theme.css", "hud.css"],
+    "js": ["settings.js", "theme.js", "hud.js"],
+    "run_at": "document_start"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["hud/*.webp"],
+    "matches": ["https://open.spotify.com/*"]
+  }],
+  "action": {
+    "default_title": "Spotify // system24",
+    "default_popup": "popup.html"
+  }
+}

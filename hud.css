@@ -1,0 +1,222 @@
+/* HUD style: palette, wallpaper, lights, and accents from shadowgrey000.vercel.app.
+   Everything is gated by data-s24-style="hud"; the classic style is unaffected. */
+html[data-s24][data-s24-style="hud"] {
+  --s24-accent: #79c7d6;
+  --s24-accent-bg: #203338;
+  --s24-wallpaper: url("chrome-extension://__MSG_@@extension_id__/hud/cyan.webp");
+  --s24-bg: #0c0c0c;
+  --s24-panel: rgb(12 12 12 / .84);
+  --s24-inset: #141414;
+  --s24-raised: #1c1c1c;
+  --s24-border: #323232;
+  --s24-text: #cecece;
+  --s24-muted: #969696;
+  --s24-font: "Cascadia Mono", "DM Mono", "JetBrains Mono", Consolas, monospace;
+}
+html[data-s24][data-s24-style="hud"][data-s24-accent="green"] {
+  --s24-accent: #50c878;
+  --s24-accent-bg: #183123;
+  --s24-wallpaper: url("chrome-extension://__MSG_@@extension_id__/hud/green.webp");
+}
+html[data-s24][data-s24-style="hud"][data-s24-accent="red"] {
+  --s24-accent: #ff4545;
+  --s24-accent-bg: #351c1c;
+  --s24-wallpaper: url("chrome-extension://__MSG_@@extension_id__/hud/red.webp");
+}
+html[data-s24][data-s24-style="hud"][data-s24-accent="purple"] {
+  --s24-accent: #b388ff;
+  --s24-accent-bg: #281f38;
+  --s24-wallpaper: url("chrome-extension://__MSG_@@extension_id__/hud/purple.webp");
+}
+html[data-s24][data-s24-style="hud"][data-s24-accent="amber"] {
+  --s24-accent: #ffab40;
+  --s24-accent-bg: #362614;
+  --s24-wallpaper: url("chrome-extension://__MSG_@@extension_id__/hud/amber.webp");
+}
+html[data-s24][data-s24-style="hud"] body,
+html[data-s24][data-s24-style="hud"] body * {
+  --background-base: #0c0c0c;
+  --background-highlight: #1c1c1c;
+  --background-press: #242424;
+  --background-elevated-base: #141414;
+  --background-elevated-highlight: #1c1c1c;
+  --background-elevated-press: #242424;
+  --background-tinted-base: #141414;
+  --background-tinted-highlight: #1c1c1c;
+  --background-tinted-press: #242424;
+  --text-base: #cecece;
+  --text-subdued: #969696;
+  --essential-subdued: #666;
+  --decorative-subdued: #323232;
+}
+
+/* Backdrop, mounted by hud.js beside <body> and below everything in it. */
+[data-s24-backdrop] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, rgb(12 12 12 / .08), rgb(12 12 12 / .56)),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .015) 0 1px, transparent 1px 3px),
+    var(--s24-wallpaper) center / cover,
+    #0c0c0c;
+}
+[data-s24-backdrop]::before,
+[data-s24-backdrop]::after {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--s24-accent), transparent 68%);
+  opacity: .16;
+}
+[data-s24-backdrop]::before { top: -15%; left: -8%; }
+[data-s24-backdrop]::after { bottom: -25%; right: -10%; }
+[data-s24-backdrop] canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Drawn in small steps: the glow is too soft and slow for them to show, and a
+   smooth animation would redraw the full window at the display's refresh rate. */
+html[data-s24-motion] [data-s24-backdrop]::before { animation: s24-drift-a 17s steps(50) infinite alternate; }
+html[data-s24-motion] [data-s24-backdrop]::after { animation: s24-drift-b 21s steps(50) infinite alternate; }
+html[data-s24-motion] [data-s24-backdrop][data-paused]::before,
+html[data-s24-motion] [data-s24-backdrop][data-paused]::after { animation-play-state: paused; }
+@keyframes s24-drift-a {
+  50% { transform: translate3d(18%, 12%, 0) scale(1.12); opacity: .24; }
+  100% { transform: translate3d(8%, 22%, 0) scale(.96); }
+}
+@keyframes s24-drift-b {
+  50% { transform: translate3d(-16%, -10%, 0) scale(.95); opacity: .22; }
+  100% { transform: translate3d(-6%, -18%, 0) scale(1.1); }
+}
+@keyframes s24-blink { 50%, 100% { opacity: 0; } }
+
+/* Clear the page surfaces so only the framed panels tint the backdrop. */
+html[data-s24][data-s24-style="hud"] :is(body, #main, [data-testid="root"], [data-s24-layout], [data-s24-playing-box]),
+html[data-s24][data-s24-style="hud"] #Desktop_LeftSidebar_Id :is(nav, nav > div, .YourLibraryX),
+html[data-s24][data-s24-style="hud"] #main-view :is([data-testid="home-page"], .main-home-homeHeader, .main-home-homeHeaderBackground),
+html[data-s24][data-s24-style="hud"] #main-view[data-s24-home] .h1AjDPMDbQn9UTUl6owY {
+  background: transparent !important;
+}
+/* Panels start at the frame line, 6px down, so labels sit over the backdrop. */
+html[data-s24][data-s24-style="hud"] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame="Sidebar"], [data-testid="now-playing-bar"]) {
+  background: linear-gradient(var(--s24-panel), var(--s24-panel)) 0 6px / 100% calc(100% - 6px) no-repeat !important;
+}
+/* Frame lines with accent brackets on opposite corners. */
+html[data-s24][data-s24-style="hud"] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame="Sidebar"], [data-testid="now-playing-bar"])::after {
+  --line: linear-gradient(var(--s24-border), var(--s24-border));
+  --mark: linear-gradient(var(--s24-accent), var(--s24-accent));
+  inset: 6px 0 0 !important;
+  border: 0 !important;
+  background:
+    var(--mark) left top / 12px 2px no-repeat,
+    var(--mark) left top / 2px 12px no-repeat,
+    var(--mark) right bottom / 12px 2px no-repeat,
+    var(--mark) right bottom / 2px 12px no-repeat,
+    var(--line) top / 100% 1px no-repeat,
+    var(--line) bottom / 100% 1px no-repeat,
+    var(--line) left / 1px 100% no-repeat,
+    var(--line) right / 1px 100% no-repeat;
+}
+html[data-s24][data-s24-style="hud"] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view, [data-s24-frame="Sidebar"], [data-testid="now-playing-bar"]):hover::after {
+  --line: linear-gradient(var(--s24-accent), var(--s24-accent));
+}
+/* Bracketed panel labels, clear of the corner mark. */
+html[data-s24][data-s24-style="hud"] :is(#global-nav-bar, #Desktop_LeftSidebar_Id, #main-view)::before,
+html[data-s24][data-s24-style="hud"] [data-s24-frame]::before {
+  left: 18px;
+  color: var(--s24-muted);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+html[data-s24][data-s24-style="hud"] #global-nav-bar::before { content: "[Nav]"; }
+html[data-s24][data-s24-style="hud"] #Desktop_LeftSidebar_Id::before { content: "[Library]"; }
+html[data-s24][data-s24-style="hud"] #main-view::before { content: "[Main]"; color: var(--s24-accent); }
+html[data-s24][data-s24-style="hud"] [data-s24-frame]::before { content: "[" attr(data-s24-frame) "]"; }
+
+/* Cards are flat outlined tiles that light up in the accent. */
+html[data-s24][data-s24-style="hud"] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card, [data-s24-preview-card]) {
+  background-color: var(--s24-inset) !important;
+  box-shadow: inset 0 0 0 1px var(--s24-border) !important;
+}
+html[data-s24][data-s24-style="hud"] #main-view :is([data-encore-id="card"], [data-testid="card"], [data-testid="shortcut"], .Card, [data-s24-preview-card], [data-testid="tracklist-row"]):hover {
+  background-color: var(--s24-accent-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--s24-accent) !important;
+}
+/* Spotify's own hover layer would paint a neutral gray over the accent. */
+html[data-s24][data-s24-style="hud"] #main-view [data-encore-id="card"]::after { background-color: transparent !important; }
+html[data-s24][data-s24-style="hud"] [data-s24-playing],
+html[data-s24][data-s24-style="hud"] #main-view [data-s24-playing],
+html[data-s24][data-s24-style="hud"] #main-view [data-testid="tracklist-row"][aria-selected="true"] {
+  background: var(--s24-accent-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--s24-accent) !important;
+}
+html[data-s24][data-s24-style="hud"] [data-s24-legend] { letter-spacing: .04em; }
+html[data-s24][data-s24-style="hud"] #main-view [data-s24-top-result] {
+  background-color: var(--s24-inset) !important;
+  box-shadow: inset 0 0 0 1px var(--s24-border);
+}
+/* Page titles end in the terminal's block cursor. It is out of flow, so it can
+   never wrap a title or change the size Spotify fits it to. */
+html[data-s24][data-s24-style="hud"] [data-testid="entityTitle"] h1::after {
+  content: "";
+  position: absolute;
+  display: inline-block;
+  width: .42em;
+  height: .8em;
+  margin-inline-start: .25em;
+  margin-block-start: .22em;
+  background: var(--s24-accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--s24-accent) 55%, transparent);
+  animation: s24-blink 1s steps(1) infinite;
+}
+
+/* Outlined buttons and bracketed filter chips. */
+html[data-s24][data-s24-style="hud"] :is([data-encore-id="buttonPrimary"] > span, [data-encore-id="buttonSecondary"], [data-testid="home-button"], [data-encore-id="chip"] > span) {
+  box-shadow: inset 0 0 0 1px var(--s24-border);
+}
+html[data-s24][data-s24-style="hud"] [data-encore-id="chip"] > span {
+  background-color: var(--s24-inset) !important;
+  color: var(--s24-muted) !important;
+  font-size: 12px !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+html[data-s24][data-s24-style="hud"] [data-encore-id="chip"] > span::before { content: "["; }
+html[data-s24][data-s24-style="hud"] [data-encore-id="chip"] > span::after { content: "]"; }
+html[data-s24][data-s24-style="hud"] [data-encore-id="chip"]:hover > span { color: var(--s24-text) !important; }
+html[data-s24][data-s24-style="hud"] [data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) > span {
+  background-color: var(--s24-accent-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--s24-accent);
+  color: var(--s24-accent) !important;
+}
+
+/* Play controls and selected tabs share the site's outlined accent chip. */
+html[data-s24][data-s24-style="hud"] :is(button[data-testid="control-button-playpause"], button[data-testid="play-button"], [data-testid="play-button"] button) > span {
+  background-color: var(--s24-accent-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--s24-accent), 0 0 14px color-mix(in srgb, var(--s24-accent) 30%, transparent);
+  color: var(--s24-accent) !important;
+}
+html[data-s24][data-s24-style="hud"] :is(button[data-testid="control-button-playpause"], button[data-testid="play-button"], [data-testid="play-button"] button) svg { color: var(--s24-accent) !important; }
+html[data-s24][data-s24-style="hud"] [data-testid="progress-bar"] { --mg-color: #666; --bg-color: #323232; }
+html[data-s24][data-s24-style="hud"] [data-testid="progress-bar-background"] { background-color: #323232 !important; }
+html[data-s24][data-s24-style="hud"] :is([role="menu"], [data-testid="context-menu"], [data-testid="signup-bar"]) { background: var(--s24-inset) !important; }
+html[data-s24][data-s24-style="hud"] :is(input, textarea, [contenteditable="true"]) { caret-color: var(--s24-accent); }
+
+/* The pointer image is set by hud.js. Text, resize, and disabled cursors stay native. */
+html[data-s24][data-s24-style="hud"][data-s24-cursor] :is(body, a, button, label, [role="button"], [role="tab"], [role="row"], [role="link"], [role="checkbox"], [role="radio"], [role="menuitem"], [role="option"], [data-encore-id="card"], [data-testid="progress-bar"], [data-testid="herocard-click-handler"], [data-testid^="carousel-"][data-testid$="-button"]):not([aria-disabled="true"], :disabled) {
+  cursor: var(--s24-pointer, auto) !important;
+}
+[data-s24-trail] {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-s24][data-s24-style="hud"] *,
+  html[data-s24][data-s24-style="hud"] *::before,
+  html[data-s24][data-s24-style="hud"] *::after { animation: none !important; }
+}

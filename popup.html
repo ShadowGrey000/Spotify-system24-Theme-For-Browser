@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spotify // system24</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header>Spotify <span>// system24</span><small>WEB PLAYER THEME · v1.3.1</small></header>
+  <label class="switch"><span>Theme enabled</span><input id="enabled" type="checkbox"></label>
+  <label class="select"><span>Style</span><select id="style"><option value="classic">Classic · system24</option><option value="hud">HUD · shadowgrey000</option></select></label>
+  <label class="select"><span>Accent</span><select id="accent"><option value="green">Green</option><option value="cyan">Cyan</option><option value="red">Red</option><option value="purple">Purple</option><option value="amber">Amber</option></select></label>
+  <fieldset id="hud" hidden><legend>HUD</legend>
+    <label class="switch"><span>Moving background</span><input id="motion" type="checkbox"></label>
+    <label class="switch"><span>Accent cursor and trail</span><input id="cursor" type="checkbox"></label>
+  </fieldset>
+  <label class="switch"><span>Stronger text glow</span><input id="glow" type="checkbox"></label>
+  <fieldset><legend>Layout</legend>
+    <label for="fontSize">Text size <output id="fontSizeValue"></output></label><input id="fontSize" type="range" min="11" max="16" step="1">
+    <label for="spacing">Panel spacing <output id="spacingValue"></output></label><input id="spacing" type="range" min="8" max="24" step="1">
+  </fieldset>
+  <fieldset><legend>Section size &amp; spacing</legend>
+    <label for="sectionWidth">Section width <output id="sectionWidthValue"></output></label><input id="sectionWidth" type="range" min="60" max="100" step="1">
+    <label for="sectionGap">Gap between sections <output id="sectionGapValue"></output></label><input id="sectionGap" type="range" min="16" max="80" step="1">
+    <label for="sectionPadding">Space inside frames <output id="sectionPaddingValue"></output></label><input id="sectionPadding" type="range" min="8" max="40" step="1">
+  </fieldset>
+  <details><summary>Border appearance</summary><fieldset><legend>Section borders</legend>
+    <p>Music shelves and preview cards</p>
+    <label class="switch"><span>Show borders</span><input id="sectionBorders" type="checkbox"></label>
+    <label class="select"><span>Border color</span><input id="borderColor" type="color" aria-label="Section border color"></label>
+    <label for="borderWidth">Thickness <output id="borderWidthValue"></output></label><input id="borderWidth" type="range" min="1" max="4" step="1">
+    <label class="switch"><span>Accent border on hover</span><input id="borderHover" type="checkbox"></label>
+  </fieldset>
+  </details>
+  <button id="reset" type="button">Reset appearance</button>
+  <p>Changes apply immediately to open Spotify tabs. Use Spotify’s library collapse button for the narrow icon rail.</p>
+  <div id="status" role="status" aria-live="polite"></div>
+  <script src="settings.js"></script><script src="popup.js"></script>
+</body></html>
