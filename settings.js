@@ -14,10 +14,10 @@
     hud: { accent: "cyan", borderColor: "#323232" }
   };
   const accents = ["green", "cyan", "red", "purple", "amber"];
-  const defaults = { enabled: true, style: "classic", motion: true, cursor: true, glow: false, sectionBorders: true, borderHover: true, ...styles.classic,
+  const defaults = { enabled: true, style: "classic", motion: true, cursor: true, glow: false, mediaFit: false, mediaSource: "video", sectionBorders: true, borderHover: true, ...styles.classic,
     ...Object.fromEntries(Object.entries(controls).map(([key, spec]) => [key, spec.value])) };
   function normalize(values = {}) {
-    const result = { enabled: values.enabled !== false, style: Object.hasOwn(styles, values.style) ? values.style : "classic", motion: values.motion !== false, cursor: values.cursor !== false, accent: accents.includes(values.accent) ? values.accent : "green", glow: values.glow === true, sectionBorders: values.sectionBorders !== false, borderHover: values.borderHover !== false, borderColor: /^#[0-9a-f]{6}$/i.test(values.borderColor || "") ? values.borderColor : "#505050" };
+    const result = { enabled: values.enabled !== false, style: Object.hasOwn(styles, values.style) ? values.style : "classic", motion: values.motion !== false, cursor: values.cursor !== false, accent: accents.includes(values.accent) ? values.accent : "green", glow: values.glow === true, mediaFit: values.mediaFit === true, mediaSource: values.mediaSource === "cover" ? "cover" : "video", sectionBorders: values.sectionBorders !== false, borderHover: values.borderHover !== false, borderColor: /^#[0-9a-f]{6}$/i.test(values.borderColor || "") ? values.borderColor : "#505050" };
     for (const [key, spec] of Object.entries(controls)) {
       const value = Number(values[key] ?? spec.value);
       result[key] = Number.isFinite(value) ? Math.max(spec.min, Math.min(spec.max, Math.round(value))) : spec.value;

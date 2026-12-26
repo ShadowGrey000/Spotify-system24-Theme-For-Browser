@@ -111,6 +111,8 @@
     root.toggleAttribute("data-s24-motion", settings.motion);
     root.toggleAttribute("data-s24-cursor", settings.cursor);
     root.toggleAttribute("data-s24-glow", settings.glow);
+    root.toggleAttribute("data-s24-media-fit", settings.mediaFit);
+    root.setAttribute("data-s24-media-source", settings.mediaSource);
     root.setAttribute("data-s24-section-borders", String(settings.sectionBorders));
     root.setAttribute("data-s24-border-hover", String(settings.borderHover));
     root.style.setProperty("--s24-section-border-color", settings.borderColor);

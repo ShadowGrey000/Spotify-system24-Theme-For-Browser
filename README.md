@@ -39,6 +39,14 @@ Click the extension icon. Changes apply to open Spotify tabs right away.
 
 For a narrow icon-only library, use Spotify's own collapse button.
 
+## Media only
+
+Click the framed play icon at the right end of the playing bar. The music video or Canvas (Spotify's short looping clip) fills the window. If there is none, the cover is centered over the theme background. Move the mouse to show the playing bar; it fades out again after a moment. Press **Esc** or click the button again to leave.
+
+Two more buttons appear beside it: **Show cover / Show video** switches between the two, and **Fit whole video** shows the video uncropped. Both are also in the extension popup.
+
+The video comes from Spotify's Now Playing sidebar, so keep that open. For a music video, switch the track to video in Spotify first.
+
 ## If something looks wrong
 
 - **Spotify looks unstyled or broken after an update.** Spotify changes its page now and then. Check for a newer version here, then [open an issue](https://github.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/issues).
@@ -48,7 +56,7 @@ For a narrow icon-only library, use Spotify's own collapse button.
 
 ## Privacy
 
-The extension runs only on `https://open.spotify.com/*`. Its one permission is `storage`, for your settings. It has no background process, makes no network requests, and doesn't read your account data. The HUD wallpapers are bundled in [`hud/`](hud/). See [SECURITY.md](SECURITY.md).
+The extension runs only on `https://open.spotify.com/*`. Its one permission is `storage`, for your settings. It has no background process, makes no network requests beyond loading the current cover from Spotify in a larger size for Media only, and doesn't read your account data. The HUD wallpapers are bundled in [`hud/`](hud/). See [SECURITY.md](SECURITY.md).
 
 ## What has been tested
 
@@ -62,6 +70,7 @@ The repository root is the extension itself, so you can also clone it and load t
 
 - `manifest.json`, `popup.*`, `settings.js`: extension setup and settings popup
 - `theme.css`, `theme.js`: the shared layout and Classic style
+- `media.css`, `media.js`: the Media only view
 - `hud.css`, `hud.js`, [`hud/`](hud/): the HUD style and its wallpapers
 - [`docs/preview/`](docs/preview/): preview images
 - [`CHANGELOG.md`](CHANGELOG.md): version history

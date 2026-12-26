@@ -2,7 +2,7 @@
   "use strict";
   let settings;
   let saving = Promise.resolve();
-  const ids = ["enabled", "style", "motion", "cursor", "accent", "glow", "sectionBorders", "borderHover", "borderColor", ...Object.keys(S24.controls)];
+  const ids = ["enabled", "style", "motion", "cursor", "accent", "glow", "mediaFit", "mediaSource", "sectionBorders", "borderHover", "borderColor", ...Object.keys(S24.controls)];
   function render() {
     for (const id of ids) {
       const input = document.getElementById(id);
