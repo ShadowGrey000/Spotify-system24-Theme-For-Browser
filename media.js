@@ -3,7 +3,7 @@
   // Media only: the playing music video or Canvas fills the window, or the cover
   // is centered in it. Spotify's own nodes are never moved, since that would pause the
   // video and confuse React. They are lifted into the browser's top layer with the
-  // popover API instead, stacked as stage, video, playing bar.
+  // popover API instead, stacked as stage, video, playing bar, cursor trail.
   const root = document.documentElement;
   const BAR = '[data-testid="now-playing-bar"]';
   const IDLE_MS = 2500;
@@ -97,11 +97,13 @@
     }
     lifted = [];
   }
-  function lift(nodes) {
+  function lift(layers) {
+    const nodes = Object.values(layers).filter(Boolean);
     if (nodes.length === lifted.length && nodes.every((node, index) => node === lifted[index] && node.matches(":popover-open"))) return;
     lower();
     // Later popovers paint above earlier ones, so the order matters.
-    for (const [node, name] of nodes.map((node, index) => [node, index === 0 ? "stage" : index === nodes.length - 1 ? "bar" : "video"])) {
+    for (const [name, node] of Object.entries(layers)) {
+      if (!node) continue;
       node.setAttribute("data-s24-media-layer", name);
       node.setAttribute("popover", "manual");
       lifted.push(node);
@@ -146,7 +148,7 @@
     label();
     const video = root.getAttribute("data-s24-media-source") === "cover" ? null : available;
     root.toggleAttribute("data-s24-media-video", Boolean(video));
-    lift(video ? [stage, video, bar] : [stage, bar]);
+    lift({ stage, video, bar, trail: root.querySelector(":scope > [data-s24-trail]") });
   }
   function schedule() {
     if (scheduled) return;
@@ -210,7 +212,8 @@
   }
 
   label();
-  new MutationObserver(schedule).observe(root, { attributes: true, attributeFilter: ["data-s24"] });
+  // hud.js adds and removes the cursor trail as a direct child of the root.
+  new MutationObserver(schedule).observe(root, { childList: true, attributes: true, attributeFilter: ["data-s24"] });
   new MutationObserver(() => { label(); schedule(); }).observe(root, { attributes: true, attributeFilter: ["data-s24-media-fit", "data-s24-media-source"] });
   function observe() {
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });

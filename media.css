@@ -80,6 +80,17 @@ html[data-s24-media] [data-s24-media-layer="bar"] {
   transition: opacity .2s;
 }
 html[data-s24-media][data-s24-media-ui] [data-s24-media-layer="bar"] { opacity: 1; pointer-events: auto; }
+/* The HUD cursor. The trail only needs the popover defaults undone. */
+html[data-s24-media][data-s24-media-ui][data-s24-style="hud"][data-s24-cursor] [data-s24-media-stage] { cursor: var(--s24-pointer, auto) !important; }
+html[data-s24-media] [data-s24-media-layer="trail"] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: transparent;
+}
 html[data-s24-media]:not([data-s24-media-ui]) [data-s24-media-stage] { cursor: none !important; }
 /* These open panels in the page, which is covered. */
 html[data-s24-media] [data-s24-media-layer="bar"] :is([data-testid="control-button-npv"], [data-testid="lyrics-button"], [data-testid="control-button-queue"]) { display: none !important; }

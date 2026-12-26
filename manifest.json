@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Spotify // system24",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "A terminal-inspired Spotify web theme with labeled frames, monospace text, and green accents.",
   "permissions": ["storage"],
   "content_scripts": [{

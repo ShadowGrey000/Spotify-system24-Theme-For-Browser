@@ -19,7 +19,7 @@ All previews are from the live web player, signed out.
 
 ## Install
 
-1. Download `Spotify-system24-1.4.0.zip` from the [latest release](https://github.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/releases/latest) and extract it.
+1. Download `Spotify-system24-1.4.1.zip` from the [latest release](https://github.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/releases/latest) and extract it.
 2. Open `chrome://extensions` (or `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `Spotify-system24` folder.
 4. Refresh your Spotify tab.
@@ -62,7 +62,7 @@ The extension runs only on `https://open.spotify.com/*`. Its one permission is `
 
 Version 1.3.1 was checked in Chrome on the live, signed-out web player: home, playlist, album, artist, and search pages, every accent, and every HUD setting.
 
-Version 1.4.0 adds Media only. Its buttons, layout, and switching were checked in Chrome on a test page with sample videos, and it was confirmed working on a signed-in account. The rest of the signed-in player has not been checked systematically.
+Version 1.4.0 adds Media only. Its buttons, layout, and switching were checked in Chrome on a test page with sample videos, and it was confirmed working on a signed-in account. Version 1.4.1 fixes the HUD cursor there, checked the same way. The rest of the signed-in player has not been checked systematically.
 
 Run the repository checks with `node verify.mjs`.
 

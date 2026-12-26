@@ -2,6 +2,10 @@
 
 1.3.1 is the first version published on GitHub. Earlier versions are listed for reference.
 
+## 1.4.1
+
+- Fixed the HUD cursor and its trail not showing in Media only.
+
 ## 1.4.0
 
 - Added a **Media only** button to the playing bar. The music video or Canvas fills the window, or the cover is centered when there is neither, and the playing bar appears when you move the mouse. Buttons switch between video and cover, and fit the whole video.
