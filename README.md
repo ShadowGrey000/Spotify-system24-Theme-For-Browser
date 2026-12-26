@@ -4,6 +4,8 @@ A terminal-style theme for the Spotify web player: dark square panels with label
 
 ![HUD style cycling through the cyan, red, green, purple, and amber accents](docs/preview/accents.webp)
 
+**[Install](#install)** · **[Settings](#settings)** · **[Media only](#media-only)** · **[If something looks wrong](#if-something-looks-wrong)** · **[Privacy](#privacy)**
+
 ## Preview
 
 | HUD style | Classic style |
@@ -13,18 +15,59 @@ A terminal-style theme for the Spotify web player: dark square panels with label
 
 | Spotify without the theme | Extension popup |
 | :---: | :---: |
-| ![The same artist page without the theme](docs/preview/artist-before.webp) | <img src="docs/preview/popup.webp" alt="Extension popup with style, accent, layout, and border settings" width="260"> |
+| ![The same artist page without the theme](docs/preview/artist-before.webp) | <img src="docs/preview/popup.webp" alt="Extension popup with style, accent, Media only, layout, and border settings" width="260"> |
 
 All previews are from the live web player, signed out.
 
 ## Install
 
-1. Download `Spotify-system24-1.4.1.zip` from the [latest release](https://github.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/releases/latest) and extract it.
-2. Open `chrome://extensions` (or `edge://extensions`).
-3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted `Spotify-system24` folder.
-4. Refresh your Spotify tab.
+### 1. Get the files with one command
 
-**To update:** replace the files in that folder with the new ones, click the reload icon on the extension's card, and refresh Spotify. Your settings are kept.
+Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/main/install.ps1 | iex
+```
+
+macOS and Linux, in a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/main/install.sh | sh
+```
+
+It downloads the latest release into a `Spotify-system24` folder in your home folder and checks that the file is intact. It changes nothing else.
+
+**Without a command:** download the ZIP from the [latest release](https://github.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/releases/latest) and extract it to a folder you will keep.
+
+### 2. Add it to your browser
+
+Browsers don't let a command do this part, so you do it once:
+
+1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
+2. Click **Load unpacked** and select the `Spotify-system24` folder.
+3. Refresh your Spotify tab.
+
+Keep the folder where it is. The browser loads the extension from it, and moving it makes the browser treat it as a new extension with default settings.
+
+### Update
+
+Run the same command again, click the reload icon on the extension's card, and refresh Spotify. Your settings are kept. If you used the ZIP, replace the files in your folder instead.
+
+### Uninstall
+
+Click **Remove** on the extension's card and delete the `Spotify-system24` folder. The command can delete the folder for you.
+
+Windows:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/main/install.ps1))) -Uninstall
+```
+
+macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ShadowGrey000/Spotify-system24-Theme-For-Browser/main/install.sh | sh -s -- --uninstall
+```
 
 ## Settings
 
@@ -33,6 +76,7 @@ Click the extension icon. Changes apply to open Spotify tabs right away.
 - **Style:** *Classic* is the flat, neutral system24 look. *HUD* matches [shadowgrey000.vercel.app](https://shadowgrey000.vercel.app/), with see-through panels over a grid, moving light beams, corner brackets, and an accent cursor with a trail.
 - **Accent:** green, cyan, red, purple, or amber. HUD starts with cyan unless you've picked another.
 - **HUD effects:** turn the moving background or the accent cursor off separately.
+- **Media only:** show the video or the cover, and fit the whole video.
 - **Layout:** text size and panel spacing.
 - **Sections:** width, gap, and inner space, plus border color, thickness, and hover highlight.
 - **Reset appearance** puts everything back to the defaults.
@@ -74,6 +118,7 @@ The repository root is the extension itself, so you can also clone it and load t
 - `theme.css`, `theme.js`: the shared layout and Classic style
 - `media.css`, `media.js`: the Media only view
 - `hud.css`, `hud.js`, [`hud/`](hud/): the HUD style and its wallpapers
+- `install.ps1`, `install.sh`, `test-install.sh`: the install command and its test
 - [`docs/preview/`](docs/preview/): preview images
 - [`CHANGELOG.md`](CHANGELOG.md): version history
 

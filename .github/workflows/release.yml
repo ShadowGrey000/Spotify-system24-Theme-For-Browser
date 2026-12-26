@@ -1,0 +1,48 @@
+name: Release
+
+# Push a tag such as v1.5.0 to publish that version. The tag must match manifest.json.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node verify.mjs
+      - name: Build the ZIP
+        run: |
+          version=$(jq -r .version manifest.json)
+          [ "$TAG" = "v$version" ] || { echo "Tag $TAG does not match manifest version $version"; exit 1; }
+          zip="Spotify-system24-$version.zip"
+          git archive --prefix=Spotify-system24/ -o "$zip" HEAD \
+            manifest.json popup.html popup.css popup.js settings.js theme.css theme.js \
+            hud.css hud.js hud media.css media.js CHANGELOG.md LICENSE
+          # A file named in manifest.json but missing above would break the extension.
+          unzip -Z1 "$zip" | sort > files.txt
+          jq -r '.content_scripts[] | (.js + .css)[]' manifest.json | while read -r file; do
+            grep -qx "Spotify-system24/$file" files.txt || { echo "$file is missing from the ZIP"; exit 1; }
+          done
+          sha256sum "$zip" > "$zip.sha256"
+      - name: Publish
+        run: |
+          version=${TAG#v}
+          awk -v h="## $version" '$0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          printf '\nTo install or update, see the [README](https://github.com/%s#install).\n' "$GITHUB_REPOSITORY" >> notes.md
+          gh release create "$TAG" "Spotify-system24-$version.zip" "Spotify-system24-$version.zip.sha256" --verify-tag --title "Spotify // system24 $TAG" --notes-file notes.md
+
+  test-installers:
+    needs: release
+    uses: ./.github/workflows/install.yml
